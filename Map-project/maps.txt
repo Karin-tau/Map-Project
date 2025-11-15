@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="he">
+<head>
+  <meta charset="utf-8" />
+  <title>מפת גינות ובתי קפה – דירוג איכויות</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+  />
+  <style>
+    body { margin: 0; padding: 0; direction: rtl; font-family: sans-serif; }
+    #map { position: absolute; top:0; bottom:0; width:100%; }
+    .leaflet-popup-content { text-align: right; }
+  </style>
+</head>
+<body>
+  <div id="map"></div>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script>
+    const map = L.map('map').setView([32.125, 34.802], 14);
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      attribution: '&copy; OpenStreetMap contributors'
+    }).addTo(map);
+
+    const qualities = [
+      "נוף יפה","מרחב טבע","תחושת יער","מרחב או חופש",
+      "פארק אטרקטיבי","שקט ושלווה","מקום לפעילות",
+      "היסטוריה ותרבות","אזור לא נעים","פחד","רועש","איכות אחרת"
+    ];
+
+    function createPopupContent(name) {
+      let html = `<h4>${name}</h4><p><strong>מהן האיכויות של המקום?</strong></p>`;
+      qualities.forEach(q => {
+        const id = `${name}-${q}`.replace(/\s+/g, '-');
+        html += `<label><input type="checkbox" id="${id}" name="qualities" value="${q}"> ${q}</label><br>`;
+      });
+      return html;
+    }
+
+    const parksData = {
+      "type":"FeatureCollection",
+      "features":[
+        {"type":"Feature","properties":{"name":"גן רוזין"},"geometry":{"type":"Point","coordinates":[34.803838,32.126187]}},
+        {"type":"Feature","properties":{"name":"גן אלפרד ביר"},"geometry":{"type":"Point","coordinates":[34.799704,32.126725]}},
+        {"type":"Feature","properties":{"name":"גן אחימאיר-בן יוסף"},"geometry":{"type":"Point","coordinates":[34.799033,32.125520]}},
+        {"type":"Feature","properties":{"name":"מרכז קהילתי רוזין"},"geometry":{"type":"Point","coordinates":[34.804118,32.126956]}},
+        {"type":"Feature","properties":{"name":"מרכז אלרם-שוסטר"},"geometry":{"type":"Point","coordinates":[34.803658,32.125162]}},
+        {"type":"Feature","properties":{"name":"בית הלוחם"},"geometry":{"type":"Point","coordinates":[34.808007,32.124210]}},
+        {"type":"Feature","properties":{"name":"קאנטרי ג'"},"geometry":{"type":"Point","coordinates":[34.803042,32.127565]}},
+        {"type":"Feature","properties":{"name":"גן בן יוסף שלמה"},"geometry":{"type":"Point","coordinates":[34.797823,32.126009]}},
+        {"type":"Feature","properties":{"name":"גן פינשטיין"},"geometry":{"type":"Point","coordinates":[34.798541,32.127806]}},
+        {"type":"Feature","properties":{"name":"גן מלקינד"},"geometry":{"type":"Point","coordinates":[34.796766,32.128201]}},
+        {"type":"Feature","properties":{"name":"קאנטרי ברזני"},"geometry":{"type":"Point","coordinates":[34.796730,32.127002]}},
+        {"type":"Feature","properties":{"name":"גן בראזני משה"},"geometry":{"type":"Point","coordinates":[34.796467,32.126372]}},
+        {"type":"Feature","properties":{"name":"חורשת דרזנר"},"geometry":{"type":"Point","coordinates":[34.806370,32.128074]}},
+        {"type":"Feature","properties":{"name":"גן ליש יהודה"},"geometry":{"type":"Point","coordinates":[34.805951,32.125499]}},
+        {"type":"Feature","properties":{"name":"גינת כצנלסון"},"geometry":{"type":"Point","coordinates":[34.799530,32.123660]}},
+        {"type":"Feature","properties":{"name":"גן בויאר"},"geometry":{"type":"Point","coordinates":[34.795436,32.123350]}},
+        {"type":"Feature","properties":{"name":"גינת בוקשפן אחימאיר"},"geometry":{"type":"Point","coordinates":[34.801843,32.124006]}},
+        {"type":"Feature","properties":{"name":"גינת ברקאי שמואל"},"geometry":{"type":"Point","coordinates":[34.806487,32.123818]}},
+        {"type":"Feature","properties":{"name":"גינת אלבאום רון"},"geometry":{"type":"Point","coordinates":[34.797985,32.123151]}},
+        {"type":"Feature","properties":{"name":"אקופארק גלילות"},"geometry":{"type":"Point","coordinates":[34.807901,32.127656]}},
+        {"type":"Feature","properties":{"name":"גן המייסדים"},"geometry":{"type":"Point","coordinates":[34.791957,32.129443]}},
+        {"type":"Feature","properties":{"name":"גן אביגור-אזורי חן"},"geometry":{"type":"Point","coordinates":[34.794299,32.129959]}},
+        {"type":"Feature","properties":{"name":"גינות פסלים-אזורי חן"},"geometry":{"type":"Point","coordinates":[34.792718,32.129725]}},
+        {"type":"Feature","properties":{"name":"גינת מוקדי"},"geometry":{"type":"Point","coordinates":[34.793628,32.128172]}},
+        {"type":"Feature","properties":{"name":"גן שניצר"},"geometry":{"type":"Point","coordinates":[34.793089,32.126109]}},
+        {"type":"Feature","properties":{"name":"מגרש סמבורסקי"},"geometry":{"type":"Point","coordinates":[34.793759,32.126767]}},
+        {"type":"Feature","properties":{"name":"אליהו ברלין"},"geometry":{"type":"Point","coordinates":[34.792870,32.124129]}},
+        {"type":"Feature","properties":{"name":"קאנטרי אזורי חן"},"geometry":{"type":"Point","coordinates":[34.792803,32.130632]}},
+        {"type":"Feature","properties":{"name":"חולות"},"geometry":{"type":"Point","coordinates":[34.791218,32.125868]}},
+        {"type":"Feature","properties":{"name":"גינת אלכסנדר פן"},"geometry":{"type":"Point","coordinates":[34.811476,32.123369]}},
+        {"type":"Feature","properties":{"name":"גינת מיקדו"},"geometry":{"type":"Point","coordinates":[34.815628,32.122888]}},
+        {"type":"Feature","properties":{"name":"גינת מרידור- גן האקליפטוס"},"geometry":{"type":"Point","coordinates":[34.819930,32.122370]}},
+        {"type":"Feature","properties":{"name":"גן מרידור"},"geometry":{"type":"Point","coordinates":[34.822084,32.122847]}},
+        {"type":"Feature","properties":{"name":"גינת ריזפלד"},"geometry":{"type":"Point","coordinates":[34.820090,32.121262]}},
+        {"type":"Feature","properties":{"name":"גן שורר חיים"},"geometry":{"type":"Point","coordinates":[34.811449,32.122829]}},
+        {"type":"Feature","properties":{"name":"גן רווזאניס"},"geometry":{"type":"Point","coordinates":[34.813187,32.120853]}},
+        {"type":"Feature","properties":{"name":"גינת רומנו"},"geometry":{"type":"Point","coordinates":[34.814767,32.121179]}},
+        {"type":"Feature","properties":{"name":"גינת קריספין חיים"},"geometry":{"type":"Point","coordinates":[34.815789,32.119918]}}
+      ]
+    };
+
+    L.geoJSON(parksData, {
+      onEachFeature: (feature, layer) => {
+        const name = feature.properties.name;
+        layer.bindPopup(createPopupContent(name), {maxHeight: 300});
+      },
+      pointToLayer: (feature, latlng) => L.circleMarker(latlng, {
+        radius:6, fillColor:"#228B22", color:"#006400", weight:1, opacity:1, fillOpacity:0.8
+      })
+    }).addTo(map);
+
+    fetch('cafes.geojson')
+      .then(r => r.json())
+      .then(data => {
+        L.geoJSON(data, {
+          pointToLayer: (f, l) => L.circleMarker(l, {
+            radius:6, fillColor:'blue', color:'#000', weight:1, opacity:1, fillOpacity:0.8
+          }),
+          onEachFeature: (f, l) => {
+            const n = f.properties.name || 'בית קפה';
+            l.bindPopup(`<strong>${n}</strong>`);
+          }
+        }).addTo(map);
+      });
+  </script>
+</body>
+</html>
